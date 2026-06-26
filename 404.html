@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found</title>
+    <link rel="icon" href="data:,">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #4d4d4d;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 25px 50px rgba(0,0,0,.1);
+            padding: 60px 48px 48px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+        }
+
+        .code {
+            font-size: 120px;
+            font-weight: 100;
+            line-height: 1;
+            color: rgba(175, 47, 47, 0.55);
+            letter-spacing: -4px;
+        }
+
+        .divider {
+            width: 48px;
+            height: 3px;
+            background: rgba(175, 47, 47, 0.4);
+            margin: 24px auto;
+            border-radius: 2px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .countdown {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 32px;
+        }
+
+        .countdown span {
+            color: rgba(175, 47, 47, 0.7);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 28px;
+            background: rgba(175, 47, 47, 0.85);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 2px;
+            font-size: 14px;
+            letter-spacing: .5px;
+            transition: background .15s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: rgba(175, 47, 47, 1); }
+
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="code">404</div>
+        <div class="divider"></div>
+        <h1>Page not found</h1>
+        <p>The URL you visited doesn't exist.</p>
+        <p class="countdown">Redirecting to home in <span id="timer">5</span>s…</p>
+        <a class="btn" href="/">Go home</a>
+    </div>
+
+    <footer>mini-framework</footer>
+
+    <script>
+        let seconds = 5;
+        const el = document.getElementById('timer');
+        const interval = setInterval(() => {
+            seconds--;
+            el.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(interval);
+                window.location.href = '/';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
